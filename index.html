@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Safari Burger &amp; Grill | Hamburgueria em Campo Grande</title>
+    <meta name="description" content="Hambúrguer de ponta de costela moído todo dia, em Campo Grande, desde 2010. Peça no Centro ou no Rita Vieira.">
+    <!-- Proposta para apresentação: fora do Google até o dono aprovar. Na versão oficial, apague a linha abaixo. -->
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#17100C">
+    <meta property="og:title" content="Safari Burger &amp; Grill">
+    <meta property="og:description" content="Gire a bússola e escolha seu burger.">
+    <meta property="og:image" content="https://safariburger.vercel.app/img/mini-africano-grande.webp">
+    <link rel="icon" href="img/icone.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Londrina+Solid:wght@400;900&family=Montserrat:wght@500;600;700&display=swap">
+    <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+    <a class="logo" href="#conteudo"><img src="img/logo.webp" width="387" height="281" alt="Safari Burger &amp; Grill"></a>
+    <nav aria-label="Principal">
+        <a href="#pedido">Monte o pedido</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#historia">História</a>
+        <a href="#unidades">Unidades</a>
+    </nav>
+    <div class="troca-unidade" role="group" aria-label="Unidade">
+        <button type="button" data-unidade="centro">Centro</button>
+        <button type="button" data-unidade="rita">Rita Vieira</button>
+    </div>
+    <a class="botao botao-ouro topo-pedir" data-pedir href="https://app.cardapioweb.com/safari_hamburgueria" target="_blank" rel="noopener">Pedir agora</a>
+</header>
+
+<main id="conteudo">
+
+<!-- Abertura: a bússola do logo vira o seletor de burgers (js/site.js, parte 1) -->
+<section class="abertura">
+    <div class="abertura-texto">
+        <h1>Siga <br>a fome.</h1>
+        <p class="abertura-dica">Gire a bússola e escolha seu burger.</p>
+        <div class="burger-ficha" aria-live="polite">
+            <h2 id="burger-nome"></h2>
+            <p id="burger-desc"></p>
+            <strong id="burger-preco"></strong>
+        </div>
+        <div class="abertura-botoes">
+            <a class="botao botao-escuro" data-pedir href="https://app.cardapioweb.com/safari_hamburgueria" target="_blank" rel="noopener">Pedir agora</a>
+            <a class="botao botao-linha" href="#cardapio">Ver cardápio</a>
+        </div>
+    </div>
+    <div class="bussola">
+        <div class="mostrador"></div>
+        <img id="burger-foto" alt="">
+        <button class="girar" id="girar-volta" type="button" aria-label="Burger anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button class="girar" id="girar-vai" type="button" aria-label="Próximo burger"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
+    </div>
+</section>
+
+<!-- Bandeja: troca burger, acompanhamento e bebida (parte 2) -->
+<section class="pedido" id="pedido">
+    <div class="miolo pedido-dentro">
+        <div class="pedido-titulo">
+            <h2>Monte o <em>seu pedido</em></h2>
+            <p>Toque na comida para trocar.</p>
+        </div>
+        <div class="cena">
+            <div class="tampo"></div>
+            <button class="lugar" type="button" data-lugar="fritas"><img alt=""></button>
+            <button class="lugar" type="button" data-lugar="bebida"><img alt=""></button>
+            <button class="lugar" type="button" data-lugar="burger"><img alt=""></button>
+        </div>
+        <div class="opcoes">
+            <div data-lugar="burger"><h3>Burger</h3><div></div></div>
+            <div data-lugar="fritas"><h3>Para acompanhar</h3><div></div></div>
+            <div data-lugar="bebida"><h3>Bebida</h3><div></div></div>
+        </div>
+        <div class="comanda">
+            <h3>Safari <span data-nome-unidade></span></h3>
+            <ul>
+                <li data-lugar="burger"><span></span><b></b></li>
+                <li data-lugar="fritas"><span></span><b></b></li>
+                <li data-lugar="bebida"><span></span><b></b></li>
+            </ul>
+            <p id="pedido-combo" hidden></p>
+            <p class="comanda-total">Total <strong id="pedido-total"></strong></p>
+            <a class="botao botao-fogo" id="pedido-whats" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+            <small>Taxa de entrega não incluída.</small>
+        </div>
+    </div>
+</section>
+
+<!-- Cardápio (parte 3) -->
+<section class="secao cardapio" id="cardapio">
+    <div class="miolo">
+        <div class="cardapio-cabeca">
+            <h2>Cardápio</h2>
+            <p>Preços da unidade <b data-nome-unidade></b>.</p>
+        </div>
+        <div class="abas" role="group" aria-label="Categorias"></div>
+        <div class="pratos"></div>
+        <noscript><p>Ative o JavaScript para ver o cardápio, ou <a href="https://app.cardapioweb.com/safari_hamburgueria">abra o cardápio de pedidos</a>.</p></noscript>
+    </div>
+</section>
+
+<section class="exotico">
+    <img src="img/mini-africano-grande.webp" width="900" height="675" alt="Mini burgers Africano com a plaquinha do Safari e molho ao lado" loading="lazy">
+    <div>
+        <h2>Do clássico ao jacaré</h2>
+        <p>O nome Safari veio da variedade de carnes servidas desde o começo, incluindo as exóticas. O jacaré continua na casa: empanado, com limão e geleia de pimenta.</p>
+        <p>Na foto, o Africano: três mini burgers com gorgonzola e geleia de pimenta, prato premiado.</p>
+    </div>
+</section>
+
+<!-- História: os anos vêm do cardápio impresso da casa -->
+<section class="secao historia" id="historia">
+    <div class="miolo">
+        <h2>Aqui não entra hambúrguer <em>congelado</em></h2>
+        <ol>
+            <li><b>2010</b><p>O Safari nasce em setembro, com a ideia de mostrar o sabor das carnes em forma de burger. O de ponta de costela vira o mais famoso.</p></li>
+            <li><b>2014</b><p>A casa se reestrutura e passa a se chamar Safari Burger &amp; Grill, com ambiente temático.</p></li>
+            <li><b>Hoje</b><p>A carne é moída e os burgers são preparados todos os dias, com duas unidades em Campo Grande.</p></li>
+        </ol>
+        <p class="no-prato"><b>Todo burger pode vir no prato:</b> só a proteína, com salada ou sem glúten.</p>
+    </div>
+</section>
+
+<section class="secao unidades" id="unidades">
+    <div class="miolo">
+        <h2>Onde fica o Safari</h2>
+        <div class="unidades-lista">
+            <article>
+                <h3>Centro</h3>
+                <p class="aberto" data-aberto></p>
+                <p>R. José Antônio, 1870<br>Salão, área kids, retirada e delivery</p>
+                <p>Todos os dias, a partir das 17h<br>Telefone: <a href="tel:+556730440010">(67) 3044-0010</a></p>
+                <div class="unidade-botoes">
+                    <a class="botao botao-escuro" href="https://app.cardapioweb.com/safari_hamburgueria" target="_blank" rel="noopener">Pedir no Centro</a>
+                    <a class="botao botao-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Safari%20Burger%20Grill%20Rua%20Jos%C3%A9%20Ant%C3%B4nio%201870%20Campo%20Grande%20MS" target="_blank" rel="noopener">Como chegar</a>
+                </div>
+            </article>
+            <article>
+                <h3>Rita Vieira</h3>
+                <p class="aberto" data-aberto></p>
+                <p>R. Rotterdan, 1883<br>Unidade de delivery</p>
+                <p>Todos os dias, a partir das 17h<br>WhatsApp: <a href="https://wa.me/556732000154" target="_blank" rel="noopener">(67) 3200-0154</a></p>
+                <div class="unidade-botoes">
+                    <a class="botao botao-escuro" href="https://app.cardapioweb.com/safariburger02" target="_blank" rel="noopener">Pedir no Rita Vieira</a>
+                    <a class="botao botao-linha" href="https://www.google.com/maps/search/?api=1&amp;query=Safari%20Burger%20Rua%20Rotterdan%201883%20Rita%20Vieira%20Campo%20Grande%20MS" target="_blank" rel="noopener">Como chegar</a>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+    <img src="img/logo.webp" width="387" height="281" alt="Safari Burger &amp; Grill" loading="lazy">
+    <p><a href="https://www.instagram.com/safariburger" target="_blank" rel="noopener">@safariburger</a></p>
+    <p class="proposta">Proposta de site para apresentação. Ainda não é o site oficial do Safari.</p>
+</footer>
+
+<div class="barra-celular"><a class="botao botao-ouro" data-pedir href="https://app.cardapioweb.com/safari_hamburgueria" target="_blank" rel="noopener">Pedir no <span data-nome-unidade></span></a></div>
+
+<script src="js/dados.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>

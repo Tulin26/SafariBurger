@@ -1,0 +1,203 @@
+/* ============================================================
+   SAFARI BURGER & GRILL
+   Cores tiradas do logo, do cardápio impresso e das mesas da casa
+   ============================================================ */
+:root {
+    --fogo:   #C23616;  /* laranja-avermelhado das letras do logo */
+    --brasa:  #F2693A;  /* versão clara, para usar sobre o escuro */
+    --ouro:   #E2B853;  /* disco da bússola */
+    --carvao: #17100C;  /* fundo do cardápio impresso */
+    --couro:  #3A2016;  /* marrom da placa "Burger & Grill" */
+    --areia:  #F4E6C8;  /* papel e textos sobre fundo escuro */
+    --titulo: 'Londrina Solid', Impact, sans-serif;
+    --texto:  Montserrat, 'Segoe UI', sans-serif;
+    --margem: clamp(20px, 5vw, 72px);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { font: 500 1rem/1.6 var(--texto); color: var(--carvao); background: var(--carvao); }
+main { overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--carvao); outline-offset: 3px; box-shadow: 0 0 0 3px var(--areia); }
+h1, h2, h3 { font-family: var(--titulo); font-weight: 900; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(5rem, 11.5vw, 10rem); line-height: .94; }
+h2 { font-size: clamp(2.8rem, 5.6vw, 5rem); }
+h3 { font-size: 1.7rem; }
+.miolo { max-width: 1240px; margin: 0 auto; }
+.secao { padding: clamp(64px, 8vw, 112px) var(--margem); }
+.pular { position: absolute; left: -9999px; }
+.pular:focus { left: 16px; top: 16px; z-index: 99; background: var(--areia); padding: 12px 18px; }
+
+.botao { display: inline-flex; gap: .35em; align-items: center; justify-content: center; min-height: 52px; padding: 12px 26px; border: 2px solid transparent; border-radius: 4px; font: 700 1rem/1.2 var(--texto); text-decoration: none; transition: background-color .2s, color .2s; }
+.botao-ouro { background: var(--ouro); color: var(--carvao); }
+.botao-ouro:hover { background: #F2CD72; }
+.botao-escuro { background: var(--carvao); color: var(--areia); }
+.botao-escuro:hover { background: var(--couro); }
+.botao-fogo { background: var(--fogo); color: #fff; }
+.botao-fogo:hover { background: #9E2A0F; }
+.botao-linha { border-color: currentColor; }
+.botao-linha:hover { background: var(--areia); color: var(--carvao); }
+
+/* ---------- Topo ---------- */
+.topo { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; height: 76px; padding: 0 var(--margem); background: var(--carvao); color: var(--areia); }
+.logo img { width: 96px; }
+.topo nav { display: flex; gap: 26px; margin-left: auto; }
+.topo nav a { font-weight: 600; text-decoration: none; }
+.topo nav a:hover { color: var(--ouro); }
+.troca-unidade { display: flex; border: 2px solid var(--couro); border-radius: 6px; overflow: hidden; }
+.troca-unidade button { min-height: 44px; padding: 0 14px; border: 0; background: none; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+.troca-unidade button[aria-pressed=true] { background: var(--areia); color: var(--carvao); }
+.topo-pedir { min-height: 48px; padding-inline: 20px; }
+
+/* ---------- Abertura ---------- */
+.abertura { position: relative; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 24px; padding: clamp(28px, 3vw, 44px) max(var(--margem), calc((100% - 1320px) / 2)) clamp(48px, 5vw, 72px); background: var(--fogo) url('../img/mapa.webp') center / cover; color: #fff; }
+.abertura-dica { margin: 26px 0 0; font-size: 1.15rem; font-weight: 600; }
+.burger-ficha { min-height: 190px; margin: 26px 0 24px; padding-top: 22px; border-top: 3px solid var(--ouro); max-width: 460px; }
+.burger-ficha h2 { font-size: 2.3rem; margin-bottom: 8px; }
+.burger-ficha strong { display: block; margin-top: 10px; font: 900 2.2rem/1 var(--titulo); color: var(--areia); }
+.abertura-botoes { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* O mostrador gira para um lado e cada miniatura gira o mesmo tanto para o outro,
+   por isso os burgers ficam sempre em pé. --giro é definido no js/site.js */
+.bussola { --giro: 0deg; position: relative; width: min(100%, 640px, calc(100vh - 150px)); min-width: 340px; aspect-ratio: 1; margin: 0 auto; touch-action: pan-y; }
+.mostrador { position: absolute; inset: 7%; border-radius: 50%; background: url('../img/bussola.svg') center / 100%; filter: drop-shadow(0 18px 26px rgb(60 10 0 / .45)); rotate: var(--giro); transition: rotate .7s cubic-bezier(.3, 1.25, .5, 1); }
+.ponto { position: absolute; inset: 0; rotate: var(--angulo); pointer-events: none; }
+.ponto button { position: absolute; left: 50%; top: -7%; width: 19%; aspect-ratio: 1; margin-left: -9.5%; padding: 2.6%; border: 4px solid var(--ouro); border-radius: 50%; background: var(--carvao); pointer-events: auto;
+    rotate: calc(-1 * var(--angulo) - var(--giro)); transition: rotate .7s cubic-bezier(.3, 1.25, .5, 1), background-color .2s; }
+.ponto button:hover { background: var(--couro); }
+.ponto button[aria-pressed=true] { background: var(--areia); border-color: #fff; }
+.ponto img { width: 100%; height: 100%; object-fit: contain; }
+.bussola > img { position: absolute; left: 21%; top: 21%; width: 58%; height: 56%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 20px 14px rgb(40 15 0 / .55)); pointer-events: none; }
+.girar { position: absolute; bottom: 0; width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--carvao); color: var(--areia); }
+.girar:hover { background: var(--couro); }
+.girar svg { width: 26px; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#girar-volta { left: 0; } #girar-vai { right: 0; }
+
+/* ---------- Monte o pedido ---------- */
+.pedido { overflow: hidden; padding: clamp(56px, 7vw, 96px) var(--margem) clamp(40px, 5vw, 64px); color: var(--areia); background: radial-gradient(55% 50% at 36% 20%, #6E3219, #2A150D 70%, var(--carvao)); }
+.pedido em { font-style: normal; color: var(--ouro); }
+.pedido-dentro { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 0 clamp(24px, 4vw, 56px); align-items: center; }
+.pedido-titulo { grid-column: 1 / -1; position: relative; z-index: 1; }
+.pedido-titulo p { margin-top: 10px; font-size: 1.1rem; }
+.cena { position: relative; aspect-ratio: 16 / 9; }
+.tampo { position: absolute; inset: -30% -170% 0; background: #8A4A20 url('../img/madeira.webp') center / 1500px; transform: perspective(1100px) rotateX(44deg); transform-origin: 50% 100%; border-bottom: 26px solid #2A130A; box-shadow: inset 0 70px 90px rgb(23 8 2 / .65); }
+.lugar { position: absolute; left: var(--x); bottom: var(--y); width: var(--l); transform: translateX(-50%); border: 0; background: none; }
+.lugar img { margin: 0 auto; max-width: none; filter: drop-shadow(0 16px 10px rgb(20 7 1 / .6)); }
+.lugar .saindo { position: absolute; left: 0; right: 0; bottom: 0; }
+.lugar:hover img { translate: 0 -5px; }
+.lugar[data-lugar=burger] { --x: 44%; --y: 10%; --l: 44%; }
+.lugar[data-lugar=fritas] { --x: 14%; --y: 26%; --l: 30%; }
+.lugar[data-lugar=bebida] { --x: 80%; --y: 24%; --l: 22%; }
+.comanda { grid-column: 2; grid-row: 2; position: relative; z-index: 1; padding: 26px 24px 22px; background: var(--areia); color: var(--carvao); rotate: 1.5deg; box-shadow: 0 18px 30px rgb(10 3 0 / .5); }
+.comanda h3 { color: var(--fogo); }
+.comanda ul { list-style: none; margin: 14px 0; }
+.comanda li { display: flex; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px dashed rgb(23 16 12 / .4); }
+.comanda b { flex: none; font-variant-numeric: tabular-nums; }
+#pedido-combo { margin-bottom: 14px; padding: 9px 12px; background: var(--ouro); font-weight: 700; font-size: .92rem; line-height: 1.4; }
+.comanda-total { display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; }
+.comanda-total strong { font: 900 2.3rem/1 var(--titulo); }
+.comanda .botao { width: 100%; margin: 16px 0 10px; }
+.comanda small { font-size: .88rem; }
+.opcoes { grid-column: 1 / -1; position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 32px; margin-top: 36px; }
+.opcoes h3 { font: 600 1rem/1.3 var(--texto); margin-bottom: 10px; }
+.opcoes div div { display: flex; gap: 9px; }
+.opcoes button { flex: none; width: 74px; height: 74px; padding: 7px; border: 3px solid transparent; border-radius: 8px; background: rgb(244 230 200 / .12); }
+.opcoes button:hover { background: rgb(244 230 200 / .26); }
+.opcoes button[aria-pressed=true] { border-color: var(--ouro); background: rgb(244 230 200 / .22); }
+.opcoes img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---------- Cardápio ---------- */
+.cardapio { background: var(--carvao); color: var(--areia); }
+.cardapio :focus-visible, .topo :focus-visible, .pedido :focus-visible, .rodape :focus-visible { outline-color: var(--ouro); box-shadow: none; }
+.cardapio-cabeca { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 24px; }
+.abas { display: flex; gap: 8px; overflow-x: auto; margin: 28px calc(var(--margem) * -1) 32px; padding: 4px var(--margem); scrollbar-width: none; }
+.abas button { flex: none; min-height: 48px; padding: 0 18px; border: 2px solid var(--couro); border-radius: 4px; background: none; font-weight: 700; }
+.abas button:hover { border-color: var(--ouro); }
+.abas button[aria-pressed=true] { background: var(--ouro); border-color: var(--ouro); color: var(--carvao); }
+.pratos { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 36px 24px; }
+.prato > img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; margin-bottom: 16px; }
+.prato-topo { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.prato h3 { color: var(--brasa); }
+.prato strong { flex: none; font-size: 1.1rem; font-variant-numeric: tabular-nums; }
+.prato p { margin-top: 6px; font-size: .97rem; }
+.prato.sem-foto { padding-top: 16px; border-top: 2px solid var(--couro); }
+.selo { display: inline-block; margin-top: 10px; padding: 3px 10px; background: var(--ouro); color: var(--carvao); font-size: .85rem; font-weight: 700; }
+.selo-salao { background: var(--couro); color: var(--areia); }
+
+/* ---------- Do clássico ao jacaré ---------- */
+.exotico { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; background: var(--ouro); }
+.exotico img { width: 100%; height: 100%; min-height: 440px; object-fit: cover; }
+.exotico div { padding: clamp(40px, 6vw, 96px) var(--margem) clamp(40px, 6vw, 96px) clamp(24px, 5vw, 80px); }
+.exotico p { margin-top: 20px; max-width: 48ch; font-weight: 600; }
+
+/* ---------- História ---------- */
+.historia { background: var(--areia); }
+.historia h2 { max-width: 15ch; }
+.historia em { font-style: normal; color: var(--fogo); }
+.historia ol { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 48px 0; }
+.historia li b { font: 900 4rem/1 var(--titulo); color: var(--fogo); }
+.historia li p { margin-top: 10px; max-width: 36ch; }
+.no-prato { padding: 20px 24px; border: 2px solid var(--carvao); border-radius: 4px; width: fit-content; }
+
+/* ---------- Unidades ---------- */
+.unidades { background: var(--fogo) url('../img/mapa.webp') center / cover; color: #fff; }
+.unidades-lista { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 88px); margin-top: 44px; }
+.unidades article { padding-top: 24px; border-top: 3px solid var(--ouro); }
+.unidades h3 { font-size: 2.8rem; }
+.unidades article p { margin-top: 14px; }
+.unidades .aberto { margin-top: 8px; font-weight: 700; color: var(--areia); }
+.unidade-botoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+
+.rodape { padding: 48px var(--margem); background: var(--carvao); color: var(--areia); text-align: center; }
+.rodape img { width: 150px; margin: 0 auto 18px; }
+.rodape p { margin-top: 8px; }
+.proposta { font-size: .9rem; }
+.barra-celular { display: none; }
+
+/* ---------- Tablet e celular ---------- */
+@media (max-width: 1100px) {
+    .topo nav { display: none; }
+    .troca-unidade { margin-left: auto; }
+    .pedido-dentro { grid-template-columns: minmax(0, 1fr); }
+    .comanda { grid-column: auto; grid-row: auto; margin-top: 32px; rotate: none; }
+    .opcoes { justify-content: flex-start; overflow-x: auto; margin-inline: calc(var(--margem) * -1); padding: 4px var(--margem) 12px; scrollbar-width: thin; scrollbar-color: var(--ouro) transparent; }
+    .opcoes > div { flex: none; }
+}
+@media (max-width: 800px) {
+    .topo { height: 68px; }
+    .logo img { width: 78px; }
+    .topo-pedir { display: none; }
+    .barra-celular { display: block; position: sticky; bottom: 0; z-index: 30; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: var(--carvao); }
+    .barra-celular .botao { display: flex; }
+    /* No celular a ordem é: título, bússola, ficha do burger e botões */
+    .abertura { grid-template-columns: 1fr; gap: 0; padding-bottom: 40px; }
+    .abertura-texto { display: contents; }
+    .abertura h1 { font-size: clamp(4.2rem, 23vw, 6rem); }
+    .abertura h1 br { display: none; }
+    .abertura-dica { margin-top: 10px; }
+    .bussola { grid-row: 3; width: 100%; max-width: 460px; min-width: 0; margin-top: 22px; }
+    .burger-ficha { min-height: 178px; margin: 20px 0; }
+    .abertura-botoes .botao { flex: 1; padding-inline: 12px; }
+    .cena { aspect-ratio: 1 / .92; margin-inline: calc(var(--margem) * -.6); }
+    .tampo { inset: -14% -170% 0; }
+    .lugar[data-lugar=burger] { --x: 45%; --y: 8%; --l: 62%; }
+    .lugar[data-lugar=fritas] { --x: 22%; --y: 50%; --l: 38%; }
+    .lugar[data-lugar=bebida] { --x: 83%; --y: 34%; --l: 27%; }
+    .pratos { grid-template-columns: 1fr; gap: 20px; }
+    .prato:not(.sem-foto) { display: grid; grid-template-columns: 116px 1fr; gap: 16px; align-items: start; }
+    .prato > img { margin: 0; }
+    .prato h3 { font-size: 1.45rem; }
+    .prato-topo { flex-direction: column; gap: 4px; }
+    .exotico, .historia ol, .unidades-lista { grid-template-columns: 1fr; }
+    .exotico img { min-height: 280px; }
+    .exotico div { padding-inline: var(--margem); }
+}
+
+/* Quem pede menos movimento no sistema não vê animações */
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+}

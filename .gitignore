@@ -1,0 +1,8 @@
+# Arquivos que não devem ir para o GitHub
+.vercel/
+.env
+.env.*
+node_modules/
+.DS_Store
+Thumbs.db
+desktop.ini
